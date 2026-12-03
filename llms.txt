@@ -1,0 +1,43 @@
+# storymoat
+
+> storymoat is a storytelling studio for B2B SaaS companies. Narrative is the new moat: we help B2B SaaS companies tell stories about transformation, not just tech. We uncover your company's story and get everyone telling it.
+
+## The shift
+
+- Product features used to be your moat. Now they're table stakes. And content? Copycats can churn it out at scale.
+- AI makes it easy to keep up with competitors, and for them to keep up with you.
+- It doesn't make customers care. For that, you need a story.
+- Storytelling puts you in a category of one.
+
+## Who it's for
+
+- B2B SaaS companies, typically $5M+ in revenue, with a small marketing team (0-5 marketers).
+- Usually the VP or Head of Marketing, who sees performance marketing working less every quarter.
+- Signs you need it: every team tells a different version of the story; sales has a pitch, not a story; you sound like your competitors.
+- Probably not a fit: pre-product companies, or teams looking only for content volume or ads.
+
+## Method
+
+1. Discovery: find the story only you can tell. A story has tension, transformation, and a protagonist. Your positioning is not a story.
+2. Alignment: get everyone on the same page. We get the story out of Notion and into the hands of your team, so they believe it, not just repeat it.
+3. Application: embed storytelling into business tools, strategy and culture, so the story steers the business.
+4. Distribution (add-on): tell your story at turnkey moments, when you have big audiences' attention.
+
+We define the story and embed it. Creative judgement plus execution, for less than one storytelling hire.
+
+## Team
+
+- Stéphane Cornille, Product Marketing / Art Dealer. Founding product marketer at GitLab and Onfido. Built full-stack marketing functions from scratch and helped 20+ tech companies with positioning and packaging. Art dealer who has sold 1,000+ artworks through his gallery, COMRADE.
+- Niamh Cassidy, Content Marketing / Writer. Built content functions and written for 65+ B2B SaaS clients. BA English Literature (Oxford), MA Creative Non-Fiction (University of East Anglia). Winner of the London Writers Centre There is Only Narrative competition, 2026.
+
+## Pages
+
+- [Home](https://storymoat.io/): what we do
+- [The Shift](https://storymoat.io/shift): why narrative is the new moat
+- [Method](https://storymoat.io/method): how we uncover and embed your story
+- [Team](https://storymoat.io/team): who we are
+- [Contact](https://storymoat.io/contact): hello@storymoat.io
+
+## Contact
+
+Email hello@storymoat.io to talk about your company's story.
