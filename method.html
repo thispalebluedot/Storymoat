@@ -179,20 +179,20 @@ function open(p){if(!document.querySelector(".spanel.open"))last=document.active
 function goTo(p){var s=steps[panels.indexOf(p)];if(!s)return;var y=s.getBoundingClientRect().top+window.pageYOffset-80;if(window.__lenis)window.__lenis.scrollTo(y,{immediate:true,force:true});else window.scrollTo(0,y)}
 function close(p){goTo(p);panels.forEach(function(q){if(q!==p)hide(q)});hide(p);document.documentElement.classList.remove("panel-open");var a=document.querySelector('[data-panel="'+p.id+'"]');(a||last)&&(a||last).focus({preventScroll:true})}
 function lock(){busy=true;lockUntil=Date.now()+900;setTimeout(function(){busy=false},700)}
-function next(p){var i=panels.indexOf(p),n=panels[i+1];if(busy)return;if(!n){lock();lockUntil=Date.now()+1300;close(p);return}lock();n.classList.add("notrans","from-below");void n.offsetWidth;n.classList.remove("notrans");void n.offsetWidth;open(n);n.classList.remove("from-below");setTimeout(function(){hide(p)},700)}
+function next(p){var i=panels.indexOf(p),n=panels[i+1];if(busy)return;if(!n){lock();lockUntil=Date.now()+600;hold=true;lastW=Date.now();close(p);return}lock();n.classList.add("notrans","from-below");void n.offsetWidth;n.classList.remove("notrans");void n.offsetWidth;open(n);n.classList.remove("from-below");setTimeout(function(){hide(p)},700)}
 function prev(p){var i=panels.indexOf(p),q=panels[i-1];if(!q||busy)return;lock();q.classList.add("notrans");open(q);var qi=q.querySelector(".spanel-in");if(qi)qi.scrollTop=qi.scrollHeight;void q.offsetWidth;q.classList.remove("notrans");p.classList.add("to-below");setTimeout(function(){hide(p)},700)}
-function atEnd(el){return el.scrollTop+el.clientHeight>=el.scrollHeight-2}
-function atTop(el){return el.scrollTop<=2}
+function atEnd(el){return Math.ceil(el.scrollTop+el.clientHeight)>=el.scrollHeight-4}
+function atTop(el){return el.scrollTop<=4}
 document.querySelectorAll("[data-panel]").forEach(function(a){a.addEventListener("click",function(e){var p=document.getElementById(a.getAttribute("data-panel"));if(!p)return;e.preventDefault();open(p)})});
 panels.forEach(function(p){p.querySelectorAll("[data-close]").forEach(function(b){b.addEventListener("click",function(){close(p)})});
 var inn=p.querySelector(".spanel-in");if(!inn)return;var acc=0,t0=null;
-inn.addEventListener("wheel",function(e){if(!p.classList.contains("open"))return;if(Date.now()<lockUntil){e.preventDefault();acc=0;return}
-if(e.deltaY>0&&atEnd(inn)){e.preventDefault();if(acc<0)acc=0;acc+=e.deltaY;if(acc>150){acc=0;next(p)}}
-else if(e.deltaY<0&&atTop(inn)){e.preventDefault();if(acc>0)acc=0;acc+=e.deltaY;if(acc<-150){acc=0;prev(p)}}
-else acc=0},{passive:false});
+var tw=0;inn.addEventListener("wheel",function(e){if(!p.classList.contains("open"))return;var now=Date.now();if(now<lockUntil){e.preventDefault();acc=0;return}if(now-tw>400)acc=0;tw=now;var dy=e.deltaMode===1?e.deltaY*16:e.deltaY;
+if(dy>0&&atEnd(inn)){e.preventDefault();if(acc<0)acc=0;acc+=dy;if(acc>90){acc=0;next(p)}}
+else if(dy<0&&atTop(inn)){e.preventDefault();if(acc>0)acc=0;acc+=dy;if(acc<-90){acc=0;prev(p)}}
+else if(dy!==0)acc=0},{passive:false});
 inn.addEventListener("touchstart",function(e){t0=e.touches[0].clientY},{passive:true});
 inn.addEventListener("touchmove",function(e){if(Date.now()<lockUntil)e.preventDefault()},{passive:false});
 inn.addEventListener("touchend",function(e){if(t0===null)return;var dy=t0-e.changedTouches[0].clientY;t0=null;if(Date.now()<lockUntil)return;if(dy>60&&atEnd(inn))next(p);else if(dy<-60&&atTop(inn))prev(p)},{passive:true});});
-window.addEventListener("wheel",function(e){if(Date.now()<lockUntil&&!document.querySelector(".spanel.open")){e.preventDefault();e.stopPropagation()}},{capture:true,passive:false});
+var hold=false,lastW=0;document.addEventListener("wheel",function(e){var now=Date.now();if(hold&&!document.querySelector(".spanel.open")){if(now<lockUntil||now-lastW<250){lastW=now;e.preventDefault();e.stopPropagation();return}hold=false}},{capture:true,passive:false});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){var o=document.querySelectorAll(".spanel.open");if(o.length)close(o[o.length-1])}})})();</script></body>
 </html>
