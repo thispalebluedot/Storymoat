@@ -176,6 +176,6 @@ io([].slice.call(document.querySelectorAll('.foot-wrap')),function(el){el.classL
 /* 4 swipe who we work with */
 var ww=document.querySelector('.ww');if(ww){var x0=null,y0=null;ww.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});ww.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)<50||Math.abs(dx)<Math.abs(dy))return;var t=[].slice.call(ww.querySelectorAll('.ww-tab')),i=t.findIndex(function(b){return b.classList.contains('on')});var n=(i+(dx<0?1:-1)+t.length)%t.length;t[n].click()},{passive:true});}
 })();</script>
-<style id="polish">@media (max-width:860px){.mmenu a{font-size:28px;letter-spacing:-.02em;padding:20px 0}.legal{font-size:14px}}</style>
+<style id="polish">@media (max-width:860px){.mmenu a{font-size:28px;letter-spacing:-.02em;padding:20px 0}.legal{font-size:14px}}@media (min-width:861px){.page-hero .mail{margin-top:24px}.page-hero .mail a{display:inline-flex;gap:16px;align-items:center;font-size:32px;letter-spacing:-.02em;color:var(--ink);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:8px}.page-hero .mail a::after{content:"\2192";transition:transform .3s ease}.page-hero .mail a:hover{text-decoration:none}.page-hero .mail a:hover::after{transform:translateX(4px)}}@media (max-width:860px){.foot-wrap.rv-on::before,.foot-wrap.rv-on::after{opacity:0}}</style>
 </body>
 </html>
